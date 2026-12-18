@@ -161,6 +161,17 @@ public partial class LockerViewModel(AssetLoaderService assetLoader, LockerUiCom
 
     public override async Task Initialize()
     {
+        // HomeView previously initialized the Fortnite provider during startup.
+        // The Locker is now the default page, so it must ensure the provider is ready itself.
+        if (!_ueParse.FinishedLoading)
+            await _ueParse.LoadCoreSessionAsync();
+
+        if (!_ueParse.FinishedLoading)
+        {
+            StatusMessage = "The local Fortnite installation is not ready. Check Installation Settings and try again.";
+            return;
+        }
+
         await LoadArchiveAsync();
         await LoadPresetsAsync();
         await UiCompiler.LoadStatusAsync();
