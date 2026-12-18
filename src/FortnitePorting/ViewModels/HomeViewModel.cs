@@ -42,7 +42,8 @@ public partial class HomeViewModel(
             featured.Shuffle();
             FeaturedArt = [..featured];
 
-            await _UEParse.LoadCoreSessionAsync();
+            if (!_UEParse.FinishedLoading)
+                await _UEParse.LoadCoreSessionAsync();
         });
 
         if (!_settings.Application.DontAskAboutKofi &&

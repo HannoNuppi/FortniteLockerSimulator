@@ -259,7 +259,7 @@ public class AppService(UpdateService updates) : IService
             TaskService.Run(async () => await AppSettings.Plugin.Blender.SyncInstallations(verbose: false));
 
         if (AppSettings.Installation.FinishedSetup)
-            Navigation.CreateBuilder<HomeView>().Open();
+            Navigation.CreateBuilder<LockerView>().Open();
 
         if (args is { Length: > 0 } && args[0].StartsWith($"{SCHEME_NAME}://", StringComparison.OrdinalIgnoreCase))
             HandleUrlScheme(args[0]);
